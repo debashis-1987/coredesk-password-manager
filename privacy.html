@@ -95,6 +95,11 @@ your master passphrase via PBKDF2 and is <b>never written to disk</b>.</p>
       scan a 2FA setup QR code. Frames are processed on-device and are not
       stored or transmitted. The scanner closes when a code is read or
       cancelled.</li>
+  <li><b>Autofill (Android, optional)</b> — when you enable Coredesk as an
+      Android autofill service, Android supplies the current form's field
+      metadata so the app can offer matching logins. This works only while the
+      vault is unlocked in the app; the service never reads the encrypted vault
+      on its own and nothing is sent over the network.</li>
   <li><b>Imports</b> — browser CSV, KeePass CSV and Bitwarden JSON are read from
       files you pick; nothing is uploaded.</li>
   <li><b>Encrypted backup / KeePass (.kdbx) export</b> — files created only when
