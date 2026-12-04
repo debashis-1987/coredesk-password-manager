@@ -49,6 +49,8 @@ explicitly create yourself. The Android app does not request the
       <td>A small local config file where applicable</td></tr>
   <tr><td>Optional biometric unlock envelope (encrypted vault key)</td>
       <td>App-private preferences; unusable without the Android Keystore key</td></tr>
+  <tr><td>Optional NFC security-key envelope (sealed vault key)</td>
+      <td>App-private preferences; unusable without the YubiKey</td></tr>
   <tr><td>Backups and exports</td>
       <td>Files you choose to create, wherever you choose to save them</td></tr>
 </table>
@@ -84,6 +86,11 @@ your master passphrase via PBKDF2 and is <b>never written to disk</b>.</p>
       data; Android only reports success or failure. Enrolling a new biometric
       invalidates the sealed key. The master passphrase always remains
       available.</li>
+  <li><b>Security-key unlock (Android, optional)</b> — if you set up a YubiKey
+      5 NFC, the vault key is sealed with a secret the key computes internally
+      in response to a fixed challenge. Only the sealed envelope and the
+      challenge are stored; the key's secret never leaves the hardware. The
+      master passphrase always remains a fallback.</li>
   <li><b>Key file / quick PIN / auto-lock</b> — purely local mechanisms. On
       Android, an optional key file is read through the system document picker
       and the secret is cleared on lock.</li>
@@ -112,10 +119,11 @@ your master passphrase via PBKDF2 and is <b>never written to disk</b>.</p>
 <ul>
   <li><b>Android:</b> <code>USE_BIOMETRIC</code> and the legacy
       <code>USE_FINGERPRINT</code> alias (normal permissions, optional biometric
-      unlock), and <code>CAMERA</code> only for the optional QR scanner. Camera
-      data is never stored or transmitted. The app uses the system document
-      picker for key files, imports, backups and exports. It requests no
-      microphone, location, contacts, storage, or network permission.</li>
+      unlock), <code>CAMERA</code> only for the optional QR scanner, and
+      <code>NFC</code> only for the optional security-key unlock. Camera data
+      and NFC tag data are never stored or transmitted. The app uses the system
+      document picker for key files, imports, backups and exports. It requests
+      no microphone, location, contacts, storage, or network permission.</li>
   <li><b>Windows (Microsoft Store packaging):</b> <code>runFullTrust</code>,
       the standard permission for desktop applications.</li>
   <li><b>macOS:</b> no special permissions.</li>
